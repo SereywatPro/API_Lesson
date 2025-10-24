@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API fetch | JavaScript</title>
+</head>
+<body>
+    
+    <table border="1">
+        <thead>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Image</th>
+            <th>Rate</th>
+            <th>Count</th>
+        </thead>
+        <tbody id="tbody">
+            
+        </tbody>
+    </table>
+
+
+    <script>
+        //name endpoint can be duplicate 4 time only but HTTP method can not duplicate
+        //default browser catch GET method auto
+
+        // Body have only with post put or Delete
+        fetch('https://fakestoreapi.com/products')
+        .then(res => res.json())
+        .then((pro) =>{
+            console.log(pro);
+            let str = '';
+            pro.forEach((product)=>{
+                str += `
+                <tr>
+                    <td>${product.id}</td>
+                    <td>${product.title}</td>
+                    <td><img src="${product.image}" alt="unk" width="50px"></td>
+                    <td>${product.rating.rate}</td>
+                    <td>${product.rating.count}</td>
+                </tr>
+                `;
+            });
+            document.getElementById('tbody').innerHTML = str;
+        })
+
+
+    </script>
+</body>
+</html>

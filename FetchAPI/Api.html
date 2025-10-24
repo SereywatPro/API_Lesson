@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API | JavaScript</title>
+</head>
+<body>
+    
+    
+
+    <script>
+        //what is api?
+        //API are request and response for frontEnd and backEnd interactive
+        //System one or more can relations by API
+        //Mobile app can only connecting to database by API.
+
+
+        //Fetch API is built-in function in JS since from ES6 (modern function)
+        //purpose: In order to request from servers
+        //Fetch API used to return promises (Object)
+
+        //
+
+
+
+        /* fetch(url, optional)
+                .then(res => res.json())
+                .then(console.log);
+ */
+       /*  fetch('https://fakestoreapi.com/products') // by default use HTTP methods Get
+        .then(response => console.log(response)) // Check status
+ */
+        fetch('https://fakestoreapi.com/products')
+        .then(re => re.json())
+        .then(data => console.log(data))
+        .catch(error => console.log(error)); // if we don't use catch when the internet off then the server will down and doesn't show any message except using catch
+
+
+
+
+    </script>
+</body>
+</html>
