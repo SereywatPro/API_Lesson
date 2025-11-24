@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>update Profile | JavaScript</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+
+<body>
+
+    <main class="px-5">
+
+        <a class="btn btn-dark m-4" href="getProfile.html">Back to Profile</a>
+        <section class="py-5">
+            <div class="container w-50 mx-auto">
+                <form class="form-post mx-auto border p-4 rounded-3 shadow" action="">
+                    <h3>Update Profile Data </h3>
+                    <div class="row">
+                        <div class="mb-3 col-6">
+                            <label for="inputFirst" class="form-label">first</label>
+                            <input type="text" class="form-control" id="inputFirst" placeholder="first">
+                        </div>
+                        <div class="mb-3 col-6">
+                            <label for="inputLast" class="form-label">last</label>
+                            <input class="form-control" type="text" id="inputLast"></input>
+                        </div>
+                        <div class="mb-3 col-12">
+                            <label for="inputEmail" class="form-label">Email</label>
+                            <input class="form-control" type="text" id="inputEmail"></input>
+                        </div>
+
+                    </div>
+                    <div class="mb-3 mx-auto">
+                        <img src="" width="200px" height="200px" class="rounded-pill border border-4 border-danger mx-auto d-block" alt="none" id="image">
+                    </div>
+                   <!--  <div class="mb-3">
+                        <label for="file" class="form-label">Img File</label>
+                        <input type="file" class="form-control" name="file" id="file" accept="image/*">
+                    </div> -->
+                    <button type="submit" class="btn btn-dark" onclick="updateArticle()">Update</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+
+        const first = document.getElementById('inputFirst');
+        const last = document.getElementById('inputLast');
+        const em = document.getElementById('inputEmail');
+        const img = document.getElementById('image');
+        let tok = localStorage.getItem('token');
+
+
+     
+        
+
+
+        fetch('http://blogs.csm.linkpc.net/api/v1/auth/profile', {
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': "Bearer " + localStorage.getItem('token')
+            },
+        })
+            .then(res => res.json())
+            .then((data) => {
+                console.log(data);
+                first.value = data.data.firstName;
+                last.value = data.data.lastName;
+                em.value = data.data.email;
+                img.src = data.data.avatar;
+
+                   console.log(first.value, last.value);
+            })
+
+        function updateArticle() {
+            event.preventDefault();
+            
+            let rawData = {
+                firstName: first.value,
+                lastName: last.value,
+                email: em.value
+            }
+            
+            fetch('http://blogs.csm.linkpc.net/api/v1/profile', {
+                method: "PUT",
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': "Bearer " + localStorage.getItem('token')
+                },
+                body: JSON.stringify(rawData)
+            })
+                .then(res => res.json())
+                .then((data) => {
+                    console.log(data);
+                    // alert('Updated successfully');
+                    let i = 0;
+                   let timer = setInterval(()=>{
+                        i+= 1;
+                        console.log(i);
+                        if (i <= 3) { // stop after 5 times
+                            console.log('Updated Success :)😁');
+                        }else{
+                            clearInterval(timer);
+                            location.href = 'getProfile.html';
+                        }
+                    },5000)
+                    // alert()
+                    
+                })
+
+        }
+    </script>
+</body>
+
+</html>

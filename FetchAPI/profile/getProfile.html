@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Profile Data | JavaScript</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        #image{
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #333333;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <main>
+        <section class="d-flex justify-content-center align-items-center">
+            <button class="btn btn-danger m-5" onclick="btnLogin()" type="button">Logout Account</button>
+            <button class="btn btn-success m-5" type="button" onclick="btnUpdate()">update Account </button>
+        </section>
+        
+        <section class="py-5">
+            <div class="container">
+                <div class="card w-50 mx-auto p-5" style="width:400px !important">
+                    <img src=""class="mx-auto " alt="unknown" id="image"  onclick="openFileExplorer()">
+                    <input type="file" name="file" id="avatar" class="form-control my-2" oninput="updateAvatar()">
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <b>ID: </b>
+                            <span id="ID"></span>
+                        </div>
+                        <div class="mb-2">
+                            <b>Name:</b>
+                            <span id="firstName"></span>
+                            <span id="lastName"></span>
+                        </div>
+                        <div class="mb-2">
+                            <b>Email: </b><span id="email"></span>
+                        </div>
+                        <b>Date Login: </b><span id="registeredAt"></span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <script>
+
+        const Id = document.getElementById('ID');
+        const image = document.getElementById('image');
+        const firstName = document.getElementById('firstName');
+        const lastName = document.getElementById('lastName');
+        const email = document.getElementById('email');
+        const registeredAt = document.getElementById('registeredAt')
+
+        fetch('http://blogs.csm.linkpc.net/api/v1/auth/profile',
+            {
+                headers: { "Authorization": "Bearer " + localStorage.getItem('token') }
+            }
+        )
+            .then(res => res.json())
+            .then((data) => {
+/* 
+                console.log(data);
+                console.log(data.data.firstName);
+                console.log(data.data.lastName);
+                console.log(data.data.image);
+                console.log(data.data.email); */
+
+                let dateLogin = new Date(data.data.registeredAt);
+                console.log(dateLogin.getFullYear());
+                
+                Id.innerText = data.data.id;
+                image.src = data.data.avatar;
+                firstName.innerText = data.data.firstName;
+                lastName.innerText = data.data.lastName;
+                email.innerText = data.data.email
+                registeredAt.innerText = `${dateLogin.getFullYear() }/${dateLogin.getMonth()}/${dateLogin.getDate()}`;
+            });
+
+            function btnLogin(){
+                fetch('http://blogs.csm.linkpc.net/api/v1/auth/logout',
+                    {
+                        method: "DELETE",
+                        headers: {"Authorization" : "Bearer " + localStorage.getItem('token')}
+                    }
+                )
+                .then(res => res.json())
+                .then((data) =>{
+                    console.log(data);
+                    setInterval(()=>{
+                        location.href = '../auth/authLogin1.html';
+                    }, 3000)
+                    
+                })
+                
+            }
+
+            function btnUpdate(){
+                location.href = 'updateProfile(PUT).html';
+            }
+
+            function openFileExplorer() {
+                    document.getElementById('avatar').click();
+                }
+            function updateAvatar() {
+                let avatar = document.getElementById('avatar').files[0];
+                
+                let covertImgURL = URL.createObjectURL(avatar);
+                console.log(covertImgURL);
+                document.querySelector('#image').src = URL.createObjectURL(avatar)
+
+                let formData = new FormData();
+                formData.append('avatar', avatar);
+
+                fetch('http://blogs.csm.linkpc.net/api/v1/profile/avatar',
+                {
+                    method: "POST",
+                    headers: { 
+                        "Authorization": "Bearer " + localStorage.getItem('token') 
+                    },
+                    body: (formData)
+                }
+                )
+                .then(res => res.json())
+                .then((data)=>{
+                    console.log("Hello",data);
+                    // image.src = data.data.avatar;
+                    
+                }).catch(error => console.log(error))
+
+            }
+    </script>
+
+</body>
+
+</html>
